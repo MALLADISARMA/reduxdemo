@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Redux Counter App</title>
+</head>
+<body>
+  <h2>Redux Counter App</h2>
+
+  <h1 id="value">0</h1>
+  <button id="increment">+</button>
+  <button id="decrement">-</button>
+
+  <!-- ✅ Working Redux v4 CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/redux/4.2.1/redux.min.js"></script>
+
+  <script>
+    // Reducer
+    function counterReducer(state = { count: 0 }, action) {
+      switch (action.type) {
+        case "INCREMENT":
+          return { count: state.count + 1 };
+        case "DECREMENT":
+          return { count: state.count - 1 };
+        default:
+          return state;
+      }
+    }
+
+    // ✅ Store
+    const store = Redux.createStore(counterReducer);
+
+    // UI update function
+    const valueEl = document.getElementById('value');
+    function render() {
+      valueEl.innerText = store.getState().count;
+    }
+
+    store.subscribe(render);
+    render();
+
+    // Events
+    document.getElementById('increment').addEventListener("click", () => {
+      store.dispatch({ type: "INCREMENT" });
+    });
+
+    document.getElementById('decrement').addEventListener("click", () => {
+      store.dispatch({ type: "DECREMENT" });
+    });
+  </script>
+</body>
+</html>
